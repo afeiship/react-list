@@ -1,0 +1,13 @@
+[
+  "index",
+  {
+    "type": "file",
+    "name": "react-list",
+    "label": "ReactList"
+  },
+  {
+    "type": "file",
+    "name": "examples",
+    "label": "示例"
+  }
+]

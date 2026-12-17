@@ -1,21 +1,72 @@
 {
-  "name": "react-list",
-  "version": "1.0.0",
-  "description": "List component for react.",
-  "homepage": "https://js.work",
-  "type": "module",
-  "private": true,
-  "workspaces": [
-    "packages/*"
+  "name": "@jswork/react-list",
+  "version": "2.0.18",
+  "description": "A slot-based list component for React.",
+  "homepage": "https://afeiship.github.io/react-list/",
+  "license": "MIT",
+  "types": "./dist/index.d.ts",
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "default": "./dist/index.js"
+    },
+    "./package.json": "./package.json"
+  },
+  "files": [
+    "dist"
   ],
   "scripts": {
-    "dev": "cd packages/example && yarn run dev",
-    "predocs": "rm -rf docs && node scripts/markdown.js",
-    "docs": "cd packages/example && yarn run build",
-    "postdocs": "cp -R packages/example/dist docs",
-    "test": "cd packages/lib && yarn run test",
-    "preln:build": "yarn run docs",
-    "ln:build": "cd packages/lib && yarn run build",
-    "ln:publish": "cd packages/lib && yarn run release"
-  }
+    "build": "rslib",
+    "dev": "rspress dev",
+    "test": "rstest",
+    "test:watch": "rstest --watch",
+    "typecheck": "tsc --noEmit",
+    "docs:build": "rspress build && node scripts/stamp.mjs",
+    "docs:preview": "rspress preview",
+    "release": "release-it"
+  },
+  "peerDependencies": {
+    "react": ">=18.0.0",
+    "react-dom": ">=18.0.0"
+  },
+  "devDependencies": {
+    "@jswork/build-stamp": "1.0.1",
+    "@jswork/react-pwa-promotion": "^1.1.1",
+    "@rsbuild/plugin-react": "^2.1.1",
+    "@rsbuild/plugin-tailwindcss": "^2.0.5",
+    "@rslib/core": "^1.1.1",
+    "@rspress/core": "^2.1.6",
+    "@rspress/plugin-api-docgen": "^2.1.6",
+    "@rspress/plugin-preview": "^2.1.6",
+    "@rstest/adapter-rslib": "^0.12.6",
+    "@rstest/core": "^0.12.6",
+    "@testing-library/dom": "^10.4.2",
+    "@testing-library/jest-dom": "^8.0.0",
+    "@testing-library/react": "^16.3.3",
+    "@types/node": "^26.6.11",
+    "@types/react": "^19.3.3",
+    "@types/react-dom": "^19.3.0",
+    "happy-dom": "^20.14.6",
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1",
+    "tailwindcss": "^4.3.5",
+    "typescript": "^6.0.3"
+  },
+  "type": "module",
+  "engines": {
+    "node": ">=20"
+  },
+  "packageManager": "pnpm@10.22.0",
+  "publishConfig": {
+    "access": "public",
+    "registry": "https://registry.npmjs.org/"
+  },
+  "keywords": [
+    "react",
+    "list",
+    "slot",
+    "each",
+    "for-each",
+    "map"
+  ]
 }

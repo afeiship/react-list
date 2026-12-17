@@ -1,0 +1,143 @@
+# 示例
+
+文档里的 `jsx preview` 代码块会被 Rspress 实时编译成可交互组件；源码 import 通过别名指向本地 `src/`，修改组件后文档立即更新。
+
+## 带默认 props 的 slot
+
+配置对象形式 `{ component, props }` 适合把公共配置放在 slot 上，运行时注入的 `{ item, index, data }` 会覆盖同名默认 props。
+
+```jsx preview
+import { useState } from 'react';
+import { ReactList } from '@jswork/react-list';
+
+const products = [
+  { sku: 'ELEC-001', name: 'Wireless Headphones', price: 89.99 },
+  { sku: 'ELEC-002', name: 'USB-C Cable', price: 12.99 },
+  { sku: 'BOOK-001', name: 'The Great Novel', price: 24.99 },
+];
+
+const ProductItem = ({ item, index, variant }) => (
+  <div className="flex items-center gap-3 rounded-lg border border-slate-200 bg-white px-3 py-2.5">
+    <span className="w-5 text-xs text-slate-400">{index + 1}</span>
+    <div className="min-w-0 flex-1">
+      <div className="truncate text-sm font-medium text-slate-800">{item.name}</div>
+      {variant === 'detailed' && <div className="text-xs text-slate-400">{item.sku}</div>}
+    </div>
+    <span className="text-sm font-semibold text-emerald-600">${item.price.toFixed(2)}</span>
+  </div>
+);
+
+export default () => {
+  const [detailed, setDetailed] = useState(true);
+  return (
+    <div className="space-y-3">
+      <button
+        type="button"
+        className="rounded-md border border-slate-300 px-3 py-1.5 text-xs text-slate-700"
+        onClick={() => setDetailed((v) => !v)}
+      >
+        {detailed ? '切换到精简 props' : '切换到默认 props'}
+      </button>
+      <ReactList
+        data={products}
+        keyExtractor="sku"
+        slots={{
+          item: {
+            component: ProductItem,
+            props: { variant: detailed ? 'detailed' : 'simple' },
+          },
+        }}
+      />
+    </div>
+  );
+};
+```
+
+## slot 内部使用 hooks
+
+`SlotBridge` 为每个列表项提供稳定的组件身份。即使 `slots.item` 是内联箭头函数，重新渲染也不会重挂载列表项，`useState` / `useRef` / `useEffect` 的状态和输入框焦点都能保留。
+
+```jsx preview
+import { useEffect, useRef, useState } from 'react';
+import { ReactList } from '@jswork/react-list';
+
+const products = [
+  { sku: 'A-1', name: 'Keyboard' },
+  { sku: 'A-2', name: 'Mouse' },
+];
+
+const EditableItem = ({ item, index }) => {
+  const [name, setName] = useState(item.name);
+  const [editing, setEditing] = useState(false);
+  const mountCount = useRef(0);
+  const inputRef = useRef(null);
+
+  useEffect(() => {
+    mountCount.current += 1;
+  }, []);
+
+  useEffect(() => {
+    if (editing) inputRef.current?.focus();
+  }, [editing]);
+
+  return (
+    <div className="flex items-center gap-2 rounded-lg border border-slate-200 bg-white px-3 py-2 text-sm">
+      <span className="w-14 font-mono text-xs text-slate-400">{item.sku}</span>
+      {editing ? (
+        <input
+          ref={inputRef}
+          className="min-w-0 flex-1 rounded border border-slate-300 px-2 py-1"
+          value={name}
+          onChange={(e) => setName(e.target.value)}
+          onBlur={() => setEditing(false)}
+        />
+      ) : (
+        <button type="button" className="flex-1 text-left" onClick={() => setEditing(true)}>
+          {name}
+        </button>
+      )}
+      <span className="text-xs text-slate-400">mounts: {mountCount.current}</span>
+    </div>
+  );
+};
+
+export default () => {
+  const [tick, setTick] = useState(0);
+  return (
+    <div className="space-y-3">
+      <button
+        type="button"
+        className="rounded-md bg-slate-800 px-3 py-1.5 text-xs text-white"
+        onClick={() => setTick((v) => v + 1)}
+      >
+        触发父组件重渲染（{tick}）
+      </button>
+      <ReactList
+        data={products}
+        keyExtractor="sku"
+        slots={{ item: (props) => <EditableItem {...props} /> }}
+      />
+    </div>
+  );
+};
+```
+
+## ReactNode 作为 slot
+
+如果 slot 不依赖数据，可以直接传 ReactNode；组件会用数据项的 key 将其包成带 key 的 Fragment 后重复渲染。
+
+```jsx preview
+import { ReactList } from '@jswork/react-list';
+
+export default () => (
+  <div className="flex gap-2">
+    <ReactList
+      data={[1, 2, 3]}
+      keyExtractor={undefined}
+      slots={{ item: <span className="rounded bg-blue-50 px-2 py-1 text-xs text-blue-700">static</span> }}
+    />
+  </div>
+);
+```
+
+该场景下 `keyExtractor` 传 `undefined` 会走组件默认值 `'id'`；数字数据项取不到 `id` 时回退到下标。实际项目更推荐为静态数据显式传 `INDEX`。

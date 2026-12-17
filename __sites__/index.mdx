@@ -1,0 +1,77 @@
+---
+title: 介绍
+---
+
+# react-list
+
+一个基于 slot 的 React 列表组件：数据归数据，渲染归渲染。key 提取、空状态和列表项结构都交给调用方控制，组件本身不附带任何样式。
+
+```jsx preview
+import { ReactList } from '@jswork/react-list';
+
+const users = [
+  { id: 1, name: 'Alice Johnson', email: 'alice@example.com' },
+  { id: 2, name: 'Bob Smith', email: 'bob@example.com' },
+  { id: 3, name: 'Carol Williams', email: 'carol@example.com' },
+];
+
+const UserItem = ({ item, index }) => (
+  <div className="flex items-center gap-3 rounded-lg border border-slate-200 bg-white px-3 py-2.5 shadow-sm">
+    <span className="w-6 text-xs text-slate-400">#{index + 1}</span>
+    <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-blue-50 text-sm font-semibold text-blue-600">
+      {item.name.slice(0, 1)}
+    </span>
+    <div className="min-w-0">
+      <div className="text-sm font-medium text-slate-800">{item.name}</div>
+      <div className="truncate text-xs text-slate-400">{item.email}</div>
+    </div>
+  </div>
+);
+
+export default () => (
+  <div className="space-y-2">
+    <ReactList data={users} keyExtractor="id" slots={{ item: UserItem }} />
+  </div>
+);
+```
+
+## 特点
+
+- 无头组件：不注入 CSS，不限制 DOM 结构
+- Slot 架构：列表项、空状态都可以是组件、函数、ReactNode 或带默认 props 的配置对象
+- 类型安全：泛型 `T` 贯穿 `data`、`keyExtractor` 与 slot props
+- 稳定渲染：内联箭头函数作为 slot 时不会因引用变化导致列表项重挂载
+- 灵活 key：支持属性名、点路径、`SELF`、`INDEX` 和自定义函数
+
+## 安装
+
+```bash
+pnpm add @jswork/react-list
+```
+
+## 使用
+
+```jsx
+import { ReactList } from '@jswork/react-list';
+
+<ReactList
+  data={users}
+  keyExtractor="id"
+  slots={{
+    item: ({ item }) => <div>{item.name}</div>,
+    empty: () => <div>暂无数据</div>,
+  }}
+/>;
+```
+
+组件不引入样式文件，布局与视觉由调用方负责。
+
+## 命令
+
+```bash
+pnpm dev         # Rspress 文档站，默认 http://localhost:4321/
+pnpm build       # rslib 构建库到 dist/
+pnpm test        # Rstest 跑测试
+pnpm typecheck   # tsc --noEmit
+pnpm docs:build  # 构建静态文档站到 doc_build/
+```

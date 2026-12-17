@@ -1,0 +1,4 @@
+@import 'tailwindcss';
+
+/* Rspress 通过 html.dark 切换暗色模式 */
+@custom-variant dark (&:where(.dark, .dark *));
