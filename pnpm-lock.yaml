@@ -34,10 +34,10 @@ importers:
         version: 2.2.0(@rspack/core@2.3.7(@swc/helpers@0.5.24))(@rspress/core@2.2.0(@rspack/core@2.3.7(@swc/helpers@0.5.24))(micromark-util-types@2.0.3)(micromark@4.0.3))(react-dom@19.3.1(react@19.3.1))(react@19.3.1)
       '@rstest/adapter-rslib':
         specifier: ^0.12.6
-        version: 0.12.6(@rslib/core@1.1.3(typescript@6.0.3))(@rstest/core@0.12.6(happy-dom@20.14.6))(typescript@6.0.3)
+        version: 0.12.6(@rslib/core@1.1.3(typescript@6.0.3))(@rstest/core@0.12.6(happy-dom@21.0.4))(typescript@6.0.3)
       '@rstest/core':
         specifier: ^0.12.6
-        version: 0.12.6(happy-dom@20.14.6)
+        version: 0.12.6(happy-dom@21.0.4)
       '@testing-library/dom':
         specifier: ^10.4.2
         version: 10.4.2
@@ -57,8 +57,8 @@ importers:
         specifier: ^19.3.0
         version: 19.3.0(@types/react@19.3.4)
       happy-dom:
-        specifier: ^20.14.6
-        version: 20.14.6
+        specifier: ^21.0.4
+        version: 21.0.4
       react:
         specifier: ^19.3.1
         version: 19.3.1
@@ -262,41 +262,49 @@ packages:
     resolution: {integrity: sha512-O77j/y+6OqWb6efrZPNsLkH/xXqH6vhLzj0reQWz2B0rXwrOOTD9/ssnnxpjsMkObRHOVV1+zeFt4bTu8d63jw==}
     cpu: [arm64]
     os: [linux]
+    libc: [glibc]
 
   '@rspack/binding-linux-arm64-musl@2.3.7':
     resolution: {integrity: sha512-eOzdf7gws4HeY728CG/cZ3/1TApGPMJJqDAKVjFnJe9vumT3v1r8viZPSBJzlF9CCIdxJGLJUZzqGvAJkhOuFA==}
     cpu: [arm64]
     os: [linux]
+    libc: [musl]
 
   '@rspack/binding-linux-ppc64-gnu@2.3.7':
     resolution: {integrity: sha512-O7rWmhU45AegzRJX6R6y3V3tt2BxUx+465pZk3VAO4Rz+6+u9UfXFXFFuUPggi2lxXU6tmP/vZYr3BMEFkGlGQ==}
     cpu: [ppc64]
     os: [linux]
+    libc: [glibc]
 
   '@rspack/binding-linux-riscv64-gnu@2.3.7':
     resolution: {integrity: sha512-7IO/QPr9i13ZAu7AQe2UYA3KTosi34UB2IU/+wioX70VwM8LwJz1PCNH/mX3BjHSZ1OILSTu2sbMajt7+v92zQ==}
     cpu: [riscv64]
     os: [linux]
+    libc: [glibc]
 
   '@rspack/binding-linux-riscv64-musl@2.3.7':
     resolution: {integrity: sha512-imAdb2fymmdo028HPYBZ8Oea3x8uqmPVn7Qsv5DVxz+JaXfBDG6Q7AjVkYVAHnKS3Km4eG4SvJw2i4SVB+6/WQ==}
     cpu: [riscv64]
     os: [linux]
+    libc: [musl]
 
   '@rspack/binding-linux-s390x-gnu@2.3.7':
     resolution: {integrity: sha512-nPCRRAfldULgZqMIcCoXUt5ZpEJ5mXSBotz2hUzlnOP8PRbaL/8L7w1uaC1MyeadC8OgKPy6TcKqqCPJFE1aPQ==}
     cpu: [s390x]
     os: [linux]
+    libc: [glibc]
 
   '@rspack/binding-linux-x64-gnu@2.3.7':
     resolution: {integrity: sha512-ehPKsAY6AbnYYB/yk9nJKBZG8YfKW+1oURtyuYjNS3/kcZXA41eEzVEZ0sSkYQlfZa5iQm2BRhMAasQX4nHWQA==}
     cpu: [x64]
     os: [linux]
+    libc: [glibc]
 
   '@rspack/binding-linux-x64-musl@2.3.7':
     resolution: {integrity: sha512-jya34up8kTufU7zvZEZB8ouf8QcCXYpNJpBJcoKI/maNQ3lYI//hPL9tI1/XqA85CDbhCRF+Oq3namiIhAYKrw==}
     cpu: [x64]
     os: [linux]
+    libc: [musl]
 
   '@rspack/binding-wasm32-wasi@2.3.7':
     resolution: {integrity: sha512-7cnWrQqtl+qcYOJSx5Xkr9V0gKeuujFcTGlBbCxWen+KUD4Y3lAUY3aUxS7x1GT/kfsiptB/3ovF4e+pCFQHDw==}
@@ -448,41 +456,49 @@ packages:
     resolution: {integrity: sha512-6XCIgRSfGLXH/krb0KPGvH3YVFoLiAlEo07LGp81hYzw6hAR2/uohlyamTYIGnso1xVe8UV7c+0GJaBzIVULuw==}
     cpu: [arm64]
     os: [linux]
+    libc: [glibc]
 
   '@swc-next/parser-binding-linux-arm64-musl@0.11.0':
     resolution: {integrity: sha512-BaSk2F+RVJlNOil3YR6mI+6ftIvS/hgjRoqnYkD1iJcU1yw3wj3aLSZaPg5GzdI3UbSvPL7sj6gkO5XX4xzFYw==}
     cpu: [arm64]
     os: [linux]
+    libc: [musl]
 
   '@swc-next/parser-binding-linux-ppc64-gnu@0.11.0':
     resolution: {integrity: sha512-OAvi5hzVPv7w6KLIu0UVzRrE+xyvzJfsoZuZJWjN6ES4WFa/UiXry0BnxiqnHXZwWkJYkWIcPCEH1oFqP3XBYQ==}
     cpu: [ppc64]
     os: [linux]
+    libc: [glibc]
 
   '@swc-next/parser-binding-linux-riscv64-gnu@0.11.0':
     resolution: {integrity: sha512-SoVCDiiNADEXOZTwglhwzLnqnUM6viZ34f6KfHv3I6P5dTXRwJI8hifcvrYw+NHcDwVlChQSsl2fSt6HwEWqQA==}
     cpu: [riscv64]
     os: [linux]
+    libc: [glibc]
 
   '@swc-next/parser-binding-linux-riscv64-musl@0.11.0':
     resolution: {integrity: sha512-GtrjqTloRnEXNHKkGwOSnUxHFt2qSo9ogH5YZVz3MiaOz8kn9YTdDZq0mg7IXjzLy9cZtlPrr1sLycZqMv7Dbg==}
     cpu: [riscv64]
     os: [linux]
+    libc: [musl]
 
   '@swc-next/parser-binding-linux-s390x-gnu@0.11.0':
     resolution: {integrity: sha512-BHswv3H0N5bfAABpJIDs3SLeOc0kxFNybNhD/uzofQKKlHGUccdjA10aLnsjlAWBisnRHamKhMegSycmTBVx1w==}
     cpu: [s390x]
     os: [linux]
+    libc: [glibc]
 
   '@swc-next/parser-binding-linux-x64-gnu@0.11.0':
     resolution: {integrity: sha512-qraM7+7Z5twrpQPtvVGPmezwHw2JawHawWN9NzWvp5TDIjer8Nk6iqE3dElWHihidUjrbhE0zd0pBnX/B57lXA==}
     cpu: [x64]
     os: [linux]
+    libc: [glibc]
 
   '@swc-next/parser-binding-linux-x64-musl@0.11.0':
     resolution: {integrity: sha512-0A24h7/onrx5/EumHkLd/ystq8oTXgP8PbhZCLf41k8H26SyLDV3zCvRRkHzDire0fpRIi3v/OH41kAmQGtgxw==}
     cpu: [x64]
     os: [linux]
+    libc: [musl]
 
   '@swc-next/parser-binding-win32-arm64-msvc@0.11.0':
     resolution: {integrity: sha512-PpbIc3QPcrwSMiWGrOM+bFPr9YzpxGR9SbD6ABtIvTgUeFH0ZlE0aIEVQ8h1RD5ynCAyojY1OIPb/DPRn5w8rQ==}
@@ -554,24 +570,28 @@ packages:
     engines: {node: '>= 20'}
     cpu: [arm64]
     os: [linux]
+    libc: [glibc]
 
   '@tailwindcss/oxide-linux-arm64-musl@4.3.5':
     resolution: {integrity: sha512-H9lsvO4x9E4nE4Hi8h7NHHw0O/kcVSu+iOyFHNGdYzazGgDjFHZbE6S3hQ8kMcbNXSBlMdNi67LV5EVqtpaJtw==}
     engines: {node: '>= 20'}
     cpu: [arm64]
     os: [linux]
+    libc: [musl]
 
   '@tailwindcss/oxide-linux-x64-gnu@4.3.5':
     resolution: {integrity: sha512-4uxQvtBvPuIdl13WfUBj9xMZHH14PtHZ8OZdtLmdyDtG66sCa1t599NZT+jagkUzRtWhuul1qRZQ1nAJscXN5g==}
     engines: {node: '>= 20'}
     cpu: [x64]
     os: [linux]
+    libc: [glibc]
 
   '@tailwindcss/oxide-linux-x64-musl@4.3.5':
     resolution: {integrity: sha512-0JQAzs7jwbA7O6+z/adU+Jk3AXwsu3npAhtr5escXS7TqEqWcaDV7qHuI+0Vy/KQRuVGnLQREcSJWYauyV3oqg==}
     engines: {node: '>= 20'}
     cpu: [x64]
     os: [linux]
+    libc: [musl]
 
   '@tailwindcss/oxide-wasm32-wasi@4.3.5':
     resolution: {integrity: sha512-OJhFmlEfdzMr+avACdi40RPtnkW0B6hXyxL/8r+tnEHBWZji36CYRjEXrrvgBmaYsD3oEOBqwYFRKsYvzFe7Bw==}
@@ -1074,8 +1094,8 @@ packages:
   graceful-fs@4.2.12:
     resolution: {integrity: sha512-iuyGF2E4oafQfPsRrG2wtY2ILupMhvtdrhzrxB+0VcjsPpSPttpfYdjnGFGsTi5MaJFjI1jOKHPQ6UTbTj9TAw==}
 
-  happy-dom@20.14.6:
-    resolution: {integrity: sha512-5DDsf4QmEIlRL6NkCv/fxSjYHHkZceL/IaYQdJc2h3G7DRTEai++VTjbfL0LB9geW2VrA3+vrjF3Efx+OTtX0Q==}
+  happy-dom@21.0.4:
+    resolution: {integrity: sha512-tFm+GaLBgo6o0awHnvHaNoraVo27qJ+2tZEtZ+cIa08hXbeitrxAJajLI05hsUy/2/YTKcUjQYzHe5mCcraLBw==}
     engines: {node: '>=20.0.0'}
 
   hasown@2.0.4:
@@ -1320,24 +1340,28 @@ packages:
     engines: {node: '>= 12.0.0'}
     cpu: [arm64]
     os: [linux]
+    libc: [glibc]
 
   lightningcss-linux-arm64-musl@1.33.0:
     resolution: {integrity: sha512-yiO5ROMuYQgXbC60yjZU5CYSFZGKXL0HFATXt9mHJn1+zW55oCtMI9NfcVhYLMFDL7gV7oBPon/EmMMGg2OvtQ==}
     engines: {node: '>= 12.0.0'}
     cpu: [arm64]
     os: [linux]
+    libc: [musl]
 
   lightningcss-linux-x64-gnu@1.33.0:
     resolution: {integrity: sha512-ar+Ju7LmcN0Jo4FpL4hpFybwNG9/3A/Br5KW2n2jyODg3MEZXaDYADdemoNS+BDNfMgKvylJLj4S5tyRActuAg==}
     engines: {node: '>= 12.0.0'}
     cpu: [x64]
     os: [linux]
+    libc: [glibc]
 
   lightningcss-linux-x64-musl@1.33.0:
     resolution: {integrity: sha512-RYiYbkokw0trfKqqzfF55lginwEPrD3OJDfTuJzFs1MK6iFnDenaz1fqLLtX4ITG3OktJQXOeTaw1awrBAlZPw==}
     engines: {node: '>= 12.0.0'}
     cpu: [x64]
     os: [linux]
+    libc: [musl]
 
   lightningcss-win32-arm64-msvc@1.33.0:
     resolution: {integrity: sha512-1K+MPfLSFVpphzpdbfkhlWk6wBrTObBzS2T6db10PNOZgR9GoVsAWzwNyuhUYYbTp23j+4RrncfujZ4uAzXvwA==}
@@ -2725,20 +2749,20 @@ snapshots:
       - core-js
       - supports-color
 
-  '@rstest/adapter-rslib@0.12.6(@rslib/core@1.1.3(typescript@6.0.3))(@rstest/core@0.12.6(happy-dom@20.14.6))(typescript@6.0.3)':
+  '@rstest/adapter-rslib@0.12.6(@rslib/core@1.1.3(typescript@6.0.3))(@rstest/core@0.12.6(happy-dom@21.0.4))(typescript@6.0.3)':
     dependencies:
       '@rslib/core': 1.1.3(typescript@6.0.3)
-      '@rstest/core': 0.12.6(happy-dom@20.14.6)
+      '@rstest/core': 0.12.6(happy-dom@21.0.4)
     optionalDependencies:
       typescript: 6.0.3
 
-  '@rstest/core@0.12.6(happy-dom@20.14.6)':
+  '@rstest/core@0.12.6(happy-dom@21.0.4)':
     dependencies:
       '@rsbuild/core': 2.3.10
       '@types/chai': 5.2.3
       cjs-module-lexer: 2.3.0
     optionalDependencies:
-      happy-dom: 20.14.6
+      happy-dom: 21.0.4
     transitivePeerDependencies:
       - '@module-federation/runtime-tools'
       - core-js
@@ -3416,7 +3440,7 @@ snapshots:
 
   graceful-fs@4.2.12: {}
 
-  happy-dom@20.14.6:
+  happy-dom@21.0.4:
     dependencies:
       '@types/node': 26.6.12
       '@types/whatwg-mimetype': 3.0.2
